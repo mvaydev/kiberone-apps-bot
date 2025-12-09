@@ -5,11 +5,13 @@ import { logger } from '../logger'
 import { config } from '../config'
 import { HydrateFlavor } from '@grammyjs/hydrate'
 import { conversationsComposer } from './conversations'
+import { errorHandlingMiddleware } from './middleware/errors'
 
 export type MyContext = ConversationFlavor<Context> & HydrateFlavor<Context>
 export const bot = new Bot<MyContext>(config.BOT_TOKEN)
 
 bot.use(conversations())
+bot.catch(errorHandlingMiddleware)
 bot.use(conversationsComposer)
 
 bot.api.setMyCommands([{ command: 'start', description: 'Запустить бота' }])
