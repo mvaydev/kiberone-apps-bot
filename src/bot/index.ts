@@ -14,8 +14,6 @@ bot.use(conversations())
 bot.catch(errorHandlingMiddleware)
 bot.use(conversationsComposer)
 
-bot.api.setMyCommands([{ command: 'start', description: 'Запустить бота' }])
-
 bot.command('start', async (ctx) => {
 	await ctx.conversation.enter('registration')
 })
