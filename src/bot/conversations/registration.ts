@@ -1,6 +1,7 @@
 import { Context, InlineKeyboard, Keyboard } from 'grammy'
 import { Conversation } from '@grammyjs/conversations'
 import { config } from '../../config'
+import { logger } from '../../logger'
 
 const AGES = {
 	junior: { text: '6-8 лет', callback_data: 'age_junior' },
@@ -90,6 +91,7 @@ export async function conversationRegistration(
 			.text,
 		phone: phoneMessage?.contact?.phone_number || phoneMessage?.text,
 	}
+	logger.info(app, 'New application: ')
 
 	await ctx.api.sendMessage(
 		config.ADMIN_ID,
